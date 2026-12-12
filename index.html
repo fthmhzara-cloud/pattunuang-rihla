@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pattunuang Rihla</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
+  <style>
+    :root {
+      --bg: #F3F7F4;
+      --fg: #14302D;
+      --green: #0F6B5C;
+      --gold: #8A5A0A;
+      --card: #FFFFFF;
+      --line: #CFDED6;
+      }
+    body { font-family: sans-serif; background:var(--bg); color:var(--fg); margin: 0; line-height: 1.6; }
+    header { padding:16px 20px; border-bottom: 1px solid var(--line); }
+    header strong { color: var(--green); font-size: 20px; }
+    nav a { margin-right: 12px; color: var(--green); }
+    main { max-width: 900px; margin: auto; padding: 20px; }
+    h1 { color: var(--green); font-size: 32px; }
+    .theme { color: var(--gold); font-weight: bold; }
+    .btn { background:  var(--green); color: white; padding: 10px 18px; border-radius: 6px; text-decoration: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 24px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+    .card h3 { margin: 0 0 4px; color: var(--green); }
+  html { scroll-behavior: smooth; }
+  section { margin-top: 40px }
+  h2 { color: var(--green); }
+  table { border-collapse: collapse; width: 100%; background: var(--card); }
+  th, td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+  .small { font-size: 13px; opacity: 0.8; }
+  .note { border: 1px  dashhed var(--gold); padding: 12px; border-radius: 6px; }
+  input { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; }
+  section h3 { color: var(--green); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .chips button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+  .chips button[aria-pressed=true] { background: var(--green); color: white; border-color: var(--green); }
+  .form { display:  grid; gap: 8px;  max-width: 520px; }
+  .form label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+  .total { font-weight: bold; color: var(--gold); }
+  .ck { list-style: none; padding: 0; }
+  .ck li { padding: 5px 0; }
+  .ck input:checked + span { text-decoration: line-through; opacity: 0.65; }
+  input[type="checkbox"] {accent-color: var(--green); }
+  header { position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  section, main { scroll-margin-top: 90px; }
+  input { background: var(--card); color: var(--fg); }
+  .salin { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 99px; padding: 3px 12px; cursor: pointer; }
+
+  /*Layar HP*/
+  @media (max-width: 600px) {
+    h1 { font-size: 26px; }
+    main { padding: 16px; }
+    nav { overflow-x: auto; white-space: nowrap; }
+    table { display: block; overflow-x: auto; }
+  }
+
+  /* Mode gelap, mengikuti pengaturan perangkat */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0D1F1E;
+      --fg: #E4F0EA;
+      --green: #6FD0B5;
+      --gold: #F2C66D;
+      --card: #15302D;
+      --line: #2C4C46;
+      color-scheme: dark;
+    }
+    .btn, .chips button[aria-pressed="true"] { color: #07201B; }
+  }
+    body { font-family: Figtree, sans-serif; }
+  h1, h2, h3, header strong { font-family: Fraunces, Georgia, serif; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; opacity: 0.75; margin-top: 4px; }
+  .hero { width: 100%; height: 320px; object-fit: cover; border-radius: 12px; display: block; }
+  .card img { width: 100%; height: 160px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; display: block; }
+  @media (max-width: 600px) { .hero { height: 200px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Pattunuang Rihla</strong>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#discover">Discover</a>
+      <a href="#wildlife">Wildlife</a>
+      <a href="#halal">Halal care</a>
+      <a href="#plan">Plan</a>
+      <a href="#adab">Adab</a>
+      <a href="#travel">Travel</a>
+      <a href="#words">Phrases</a>
+    </nav>
+  </header>
+
+  <main id="home">
+   <figure>
+      <img class="hero" src="images/hero.jpg" alt="Karst cliffs above the Pattunuang River">
+      <figcaption>Photo: BTN Babul, 2021</figcaption>
+    </figure>  
+    <p class="theme">Theme: Halal &amp; Tayyib in the Karst</p>
+    <h1>Travel that is clean for your faith and kind to the forest</h1>
+    <p><a class="btn" href="#plan">Plan my visit</a></p>
+
+    <div class="grid">
+      <div class="card"><h3>Halal</h3><p>Permitted food, a place to pray, and respectful recreation.</p></div>
+      <div class="card"><h3>Tayyib</h3><p>Good and wholesome: clean water, no litter, wildlife left alone.</p></div>
+      <div class="card"><h3>Amanah</h3><p>Trust and stewardship of the forest and the village.</p></div>
+      <div class="card"><h3>Community</h3><p>Local residents work as guides and run food stalls.</p></div>
+    </div>
+  <section id="discover">
+    <h2>Discover Pattunuang</h2>
+    <p>Five experiences, from gentle to adventurous.</p>
+    <div class="grid">
+      <div class="card"><h3>Karst forest trail</h3><p>A footpath about 3.5 km beneath limestone cliffs, with butterflies along the way.</p></div>
+      <div class="card"><img src="images/biseang-labboro.jpg" alt="Sits along the Pattunuang River"><h3>Biseang Labboro</h3><p>A large boat-shaped boulder beside the river. The name means "stranded boat"</p></div>
+      <div class="card"><img src="images/tarsier.jpg" alt="A tiny, nocturnal primate endemic to southern Sulawesi"><h3>Tarsier watching</h3><p>A tarsier sanctuary used for research and observation. Go with a guide.</p></div>
+      <div class="card"><h3>Caves</h3><p>Around 40 caves are reported. Enter only with a qualified guide and permission.</p></div>
+      <div class="card"><img src="images/camping.jpg" alt="Surrounded by karst limestone formations and a year-round river"><h3>Riverside camping</h3><p>A camping ground near the river and Biseang Labboro.</p></div>
+    </div>
+  </section>
+
+  <section id="wildlife">
+    <h2>Neighbours of the forest</h2>
+    <p>Sightings are never guarenteed.</p>
+    <table>
+      <tr><th>Species</th><th>What it is</th><th>How to behave</th></tr>
+      <tr><td><i>Tarsius fuscus</i></td><td>Tiny nocturnal primate with very large eyes</td><td>No flash, no touching, whisper</td></tr>
+      <tr><td><i>Macaca maura</i></td><td>Monkey endemic to South Sulawesi</td><td>Never feed. Keep food hidden</td></tr>
+      <tr><td><i>Rhyticeros cassidix</i></td><td>Large, colorful forest bird</td><td>Watch with binoculars, stay away from nests</td></tr>
+    </table>
+  </section>
+<section id="halal">
+  <h2>Prayer, food and comfort</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Prayer times at Pattunuang</h3>
+      <p><label for="tanggal">Date: </label><input type="date" id="tanggal"></p>
+      <div id="jadwal"></div>
+      <p class="small">Estimate (Fajr 20°, Isha 18°, WITA). Follow the local adhan or Ministry of Religious Affairs schedule.</p>
+  </div>
+  <div class="card">
+    <h3>Qibla</h3>
+    <p id="kiblat"></p>
+    <p class="small">Measured clockwise from true  north. A phone compass shows magnetic north, so small differences are normal.</p>
+  </div>
+</div>
+
+<h3>Facilities recorded on site</h3>
+<table>
+  <tr><th>Facility</th><th>Detail</th></tr>
+  <tr><td>Prayer room (mushola)</td><td>Built in 2020 near the camping area, with water and a toilet</td></tr>
+  <tr><td>Toilets</td><td>Six reported: three near the tarsier sanctuary, one by the mushola, two near camping</td></tr>
+  <tr><td>Food</td><td>Four household food stalls reported beside the site</td></tr>
+ </table>
+ <p class="note">This is a halal-friendly guide. It is not a halal certificate for the site or any vendor.</p>
+</section>
+<section id="plan">
+  <h2>Choose your journey</h2>
+  <p>Sample schedules. Fit your prayer breaks to the times in Halal care.</p>
+
+  <div class="chips">
+    <button data-p="a" aria-pressed="true">Half day</button>
+    <button data-p="b" aria-pressed="false">Full day</button>
+    <button data-p="c" aria-pressed="false">2 days 1 night</button>
+  </div>
+
+  <div class="plan" id="p-a">
+    <table>
+      <tr><th>Time</th><th>Activity</th></tr>
+      <tr><td>07.00</td><td>Leave Makassar or the airport area</td></tr>
+      <tr><td>08.30</td><td>Register, safety and etiquette briefing</td></tr>
+      <tr><td>09.00</td><td>Karst forest trail and Biseang Labboro</td></tr>
+      <tr><td>11.30</td><td>Halal lunch at a village stall</td></tr>
+      <tr><td>12.15</td><td>Dhuhr at the mushola, then return</td></tr>
+    </table>
+  </div>
+
+  <div class="plan" id="p-b" hidden>
+    <table>
+      <tr><th>Time</th><th>Activity</th></tr>
+      <tr><td>07.30</td><td>Arrive and register</td></tr>
+      <tr><td>08.00</td><td>Trail walk with a local guide</td></tr>
+      <tr><td>10.00</td><td>Biseang Labboro and the legend</td></tr>
+      <tr><td>12.00</td><td>Dhuhr and lunch</td></tr>
+      <tr><td>13.00</td><td>Easy cave visit with a guide, if permitted</td></tr>
+      <tr><td>15.30</td><td>Asr, village snack, departure</td></tr>
+    </table>
+  </div>
+
+  <div class="plan" id="p-c" hidden>
+    <table>
+      <tr><th>Time</th><th>Activity</th></tr>
+      <tr><td>Day 1, 14.00</td><td>Arrive  and set up camp</td></tr>
+      <tr><td>15.30</td><td>Asr and river walk</td></tr>
+      <tr><td>18.15</td><td>Maghrib and dinner</td></tr>
+      <tr><td>19.45</td><td>Isha, then guided tarsier watch</td></tr>
+      <tr><td>Day 2, 05.00</td><td>Fajr and quiet reflection in nature</td></tr>
+      <tr><td>07.00</td><td>Breakfast and trail</td></tr>
+      <tr><td>10.00</td><td>Litter sweap, pack out, departure</td></tr>
+    </table>
+  </div>
+  <h3>Budget helper</h3>
+  <div class="card form">
+    <label>Visitors <input id="orang" type="number" min="1" value="2"></label>
+    <label>Ticket per person (IDR) <input id="tiket" type="number" min="0" value="225000"></label>
+    <label>Meals per person (IDR) <input id="makan" type="number" min="0" value="100000"></label>
+    <label>Guide per group (IDR) <input id="pemandu" type="number" min="0" value="200000" ></label>
+    <label>Transport per group (IDR) <input id="transport" type="number" min="0" value="600000"></label>
+    <p id="total" class="total"></p>
+  </div>
+  <p class="note">All amounts are editable placeholders, not quotes. The ticket default is an older  foreign holiday rate quoted in a published study. Tariffs have changed since, so confirm with the national park office.</p>
+  
+</section>
+<section id="adab">
+  <h2>Adab: good manners here</h2>
+  <p>Small habits that protect people and nature.</p>
+  <table>
+    <tr><th>Do</th><th>Avoid</th></tr>
+    <tr><td>Wear clothes covering shoulders and knees in the village</td><td>Swimwear away from the water, revealing clothing</td></tr>
+    <tr><td>Ask before photographing people</td><td>Photographing anyone at prayer</td></tr>
+    <tr><td>Use your right hand to give and receive</td><td>Pointing your feet at people</td></tr>
+    <tr><td>Keep quiet near the  mushola and at adhan</td><td>Loud music anywhere in the park</td></tr>
+    <tr><td>Carry all rubbish out</td><td>Single-use plastic, soap in the river</td></tr>
+    <tr><td>Stay on marked trails</td><td>Alcohol, vandalism, taking rocks, plants or animals</td></tr>
+  </table>
+
+  <h3>Your Tayyib pledge</h3>
+  <ul class="ck janji">
+    <li><label><input type="checkbox" id="p10"> <span>I will leave no rubbish behind</span></label></li>
+    <li><label><input type="checkbox" id="p11"> <span>I will not feed or touch wildlife</span></label></li>
+    <li><label><input type="checkbox" id="p12"> <span>I will respect prayer times and local customs</span></label></li>
+    <li><label><input type="checkbox" id="p13"> <span>I will buy from local residents where I can</span></label></li>
+    <li><label><input type="checkbox" id="p14"> <span>I will follow my guide and park rules</span></label></li>
+  </ul>
+  <p id="pm" class="total"></p>
+</section>
+
+<section id="travel">
+  <h2>Packing list</h2>
+  <p>Tick what you have packed. Your ticks are saved on this device</p>
+  <ul class="ck">
+    <li><label><input type="checkbox" id="pk0"> <span>Grippy shoes that can get wet</span></label></li>
+    <li><label><input type="checkbox" id="pk1"> <span>Long, light, quick-dry clothing</span></label></li>  
+    <li><label><input type="checkbox" id="pk2"> <span>Travel prayer mat and prayer garment</span></label></li>
+    <li><label><input type="checkbox" id="pk3"> <span>Refillable water bottle</span></label></li>
+    <li><label><input type="checkbox" id="pk4"> <span>Rain jacket and dry bag</span></label></li>
+    <li><label><input type="checkbox" id="pk5"> <span>Torch with red-light mode</span></label></li>
+    <li><label><input type="checkbox" id="pk6"> <span>Insect repellant and personal medicine</span></label></li>
+    <li><label><input type="checkbox" id="pk7"> <span>Travel insurance that covers adventure activities</span></label></li>
+    <li><label><input type="checkbox" id="pk8"> <span>Cash in rupiah</span></label></li>
+    <li><label><input type="checkbox" id="pk9"> <span>Small bag for your rubbish</span></label></li>
+    <li><label><input type="checkbox" id="pk10"> <span>Passport, with visa rules checked on Indonesia's official immigration website</span></label></li>
+  </ul>
+</section>
+<section id="words">
+  <h2>Speak a little Indonesian</h2>
+  <p>Tap Copy to keep a phrase.</p>
+  <table>
+    <tr><th>Indonesian</th><th>English</th><th>Say it</th><th></th></tr>
+    <tr><td><b>Assalamu'alaikum</b></td><td>Peace be upon you</td><td>as-sa-LA-mu a-LAI-kum</td><td><button class="salin" data-teks="Assalamu'alaikum">Copy</button></td></tr>
+    <tr><td><b>Terima kasih</b></td><td>Thank you</td><td>te-REE-ma KA-see</td><td><button class="salin" data-teks="Terima kasih">Copy</button></td></tr>
+    <tr><td><b>Permisi</b></td><td>Excuse me</td><td>per-MEE-see</td><td><button class="salin" data-teks="Permisi">Copy</button></td></tr>        <tr><td><b>Apakah ini halal?</b></td><td>Is this halal?</td><td>a-PA-kah EE-nee HA-lal</td><td><button class="salin" data-teks="Apakah ini halal?">Copy</button></td></tr>
+    <tr><td><b>Di mana musala?</b></td><td>Where is the prayer room?</td><td>dee MA-na mu-SA-la</td><td><button class="salin" data-teks="Di mana musala?">Copy</button></td></tr>
+    <tr><td><b>Di mana toilet?</b></td><td>Where is the toilet?</td><td>dee MA-na TOY-let</td><td><button class="salin" data-teks="Di mana toilet?">Copy</button></td></tr>        <tr><td><b>Boleh saya foto?</b></td><td>May I take a photo?</td><td>BO-leh SA-ya FO-to</td><td><button class="salin" data-teks="Boleh saya foto?">Copy</button></td></tr>
+    <tr><td><b>Saya alergi kacang</b></td><td>I am allergic to peanuts</td><td>SA-ya a-LER-gee KA-chang</td><td><button class="salin" data-teks="Saya alergi kacang">Copy</button></td></tr>
+    <tr><td><b>Tolong!</b></td><td>Help!</td><td>TO-long</td><td><button class="salin" data-teks="Tolong!">Copy</button></td></tr>
+  </table>
+</section>
+  </main>
+  <script>
+    // Titik Pattunuang (perkiraan)
+    const LAT = -5.04;
+    const LON = 119.72;
+    const R = Math.PI / 180;
+
+    // MESIN HITUNG matahari. Cukup disalin dulu, tidak perlu dipahami.
+    function hitungJadwal (tanggal) {
+      const [y, m, d] = tanggal.split('-').map(Number);
+      const n = Date.UTC(y, m - 1, d, 4) / 864e5 + 2440587.5 - 2451545;
+      const g = (357.529 + 0.98560028 * n) * R;
+      const q = 280.459 + 0.98564736 * n;
+      const L = (q+ 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * R;
+      const e = (23.439 - 0.00000036 * n) * R;
+      const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) / R;
+      const dec = Math.asin(Math.sin(e) * Math.sin(L));
+      let eq = (((q - ra) % 360) + 540) % 360 - 180;
+      eq = eq /15;
+      const siang = 12 + 8 -LON / 15 -eq;
+      const H = a => Math.acos((Math.sin(a * R) - Math.sin(LAT * R) * Math.sin(dec)) / (Math.cos(LAT * R) * Math.cos(dec))) / R / 15;
+      const asr = Math.atan(1 / (1 + Math.tan(Math.abs(LAT * R - dec)))) / R;
+      return [
+        ['Fajr', siang - H(-20)],
+        ['Sunrise', siang - H(-0.833)],
+        ['Dhuhr', siang + 2 / 60],
+        ['Asr', siang + H(asr)],
+        ['Maghrib', siang + H(-0.833) + 2 / 60],
+        ['Isha', siang + H(-18)]
+    ];
+  }
+
+  // Mengubah angka jam (11.9)  menjadi tulisan "11.54"
+  function jam(t) {
+    const menit = Math.round(t * 60);
+    return String(Math.floor(menit / 60)).padStart(2, '0') + ':' + String(menit % 60).padStart(2, '0');
+  }
+
+  // BAGIAN INI YANG PERLU KAMU PAHAMI
+  const kolomTanggal = document.getElementById('tanggal');
+
+  function tampilkanJadwal () {
+    if (!kolomTanggal.value) return;
+    const baris = hitungJadwal (kolomTanggal.value)
+      .map(x => '<tr><td>' + x[0]  + '</td><td><b>' + jam(x[1]) + '</b></td></tr>')
+      .join('');
+    document.getElementById('jadwal').innerHTML = '<table>' + baris + '</table>';
+  }
+
+  kolomTanggal.value = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  kolomTanggal.oninput = tampilkanJadwal;
+  tampilkanJadwal();
+
+  // Arah kiblat (derajat dari utara sejati)
+   const lintang = LAT * R;
+   const lintangKabah = 21.4225 * R;
+   const selisihBujur = (39.8262 - LON) * R;
+   const kiblat = (Math.atan2(Math.sin(selisihBujur), Math.cos(lintang) * Math.tan(lintangKabah) - Math.sin(lintang) * Math.cos(selisihBujur)) / R + 360) % 360;
+   document.getElementById('kiblat').textContent = kiblat.toFixed(1) + '° from north (west-northwest)';
+// Tombol pilihan rencana perjalanan
+    const tombol = document.querySelectorAll('.chips button');
+    const rencana = document.querySelectorAll('.plan');
+
+tombol.forEach(function (t) {
+  t.onclick = function () {
+    tombol.forEach(function (x) {
+      x.setAttribute('aria-pressed', x === t);
+    });
+    rencana.forEach(function (p) {
+      p.hidden = p.id !== 'p-' + t.dataset.p;
+    });
+  };
+});
+// Kalkulator biaya
+const KolomBiaya = document.querySelectorAll('from input')
+
+function angka (id) {
+  return Math.max(0, Number(document.getElementById(id).value) || 0);
+}
+
+function hitungBiaya() {
+  const orang = angka('orang');
+  const total = orang * (angka('tiket') + angka('makan')) + angka('pemandu') + angka('transport');
+  let teks ='Estimated total: IDR ' + total.toLocaleString('en-GB');
+  if (orang > 0) {
+    teks += ' (' + Math.round(total / orang).toLocaleString('en-GB') + ' per person)';
+  }
+  document.getElementById('total').textContent = teks;
+}
+
+document.querySelectorAll('.form input').forEach(function (k) {
+  k.oninput = hitungBiaya;
+});
+hitungBiaya();
+
+// Daftar centang yang diingat browser
+function hitungJanji() {
+  const semua = document.querySelectorAll('.janji input');
+  let jumlah = 0;
+  semua.forEach(function (k) {
+    if (k.checked) jumlah++;
+  });
+  document.getElementById('pm').textContent =
+    jumlah === semua.length
+      ? 'Pledge complete. Thank you for travelling tayyib.'
+      : jumlah + ' of ' + semua.length + ' promises made';
+}
+
+document.querySelectorAll('.ck input').forEach(function (k) {
+  try {
+    k.checked = localStorage.getItem(k.id) === '1';
+  } catch (e) {}
+
+  k.onchange = function () {
+    try {
+      localStorage.setItem(k.id, k.checked ? '1' : '0');
+    } catch (e) {}
+    hitungJanji();
+  };
+});
+
+hitungJanji();
+// Tombol salin frasa
+document.querySelectorAll('.salin').forEach(function (b) {
+  b.onclick=function () {
+    const asli = b.textContent;
+    try {
+      navigator.clipboard.writeText(b.dataset.teks).then(function () {
+        b.textContent = 'Copied';
+        setTimeout(function () {
+          b.textContent = asli;
+        }, 1500);
+      }, function () {});
+    } catch (e) {}
+  };
+});
+</script>
+</body>
+</html>
